@@ -1,0 +1,70 @@
+﻿<Window x:Class="EXAMEN_WPF_Access.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Gestión de Proveedores" Height="500" Width="800"
+        Background="#F5F5F5">
+
+    <Grid Margin="10">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- TITULO -->
+        <TextBlock Text="Gestión de Proveedores"
+                   FontSize="22"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center"
+                   Margin="0,0,0,10"/>
+
+        <!-- FORMULARIO -->
+        <Grid Grid.Row="1" Margin="0,10">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="150"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="150"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+
+            <!-- ETIQUETAS -->
+            <TextBlock Text="Nombre:" Grid.Row="0" Grid.Column="0" Margin="5"/>
+            <TextBlock Text="Código Postal:" Grid.Row="1" Grid.Column="0" Margin="5"/>
+            <TextBlock Text="Productos:" Grid.Row="0" Grid.Column="2" Margin="5"/>
+            <TextBlock Text="Ubicación:" Grid.Row="1" Grid.Column="2" Margin="5"/>
+
+            <!-- TEXTBOX -->
+            <TextBox x:Name="txtNombre" Grid.Row="0" Grid.Column="1" Margin="5"/>
+            <TextBox x:Name="txtCPost" Grid.Row="1" Grid.Column="1" Margin="5"/>
+            <TextBox x:Name="txtProduc" Grid.Row="0" Grid.Column="3" Margin="5"/>
+            <TextBox x:Name="txtUbica" Grid.Row="1" Grid.Column="3" Margin="5"/>
+
+        </Grid>
+
+        <!-- BOTONES -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,222,0,65">
+
+            <Button Content="Insertar" Width="100" Margin="5" Click="btnInsertar_Click" Background="#4CAF50" Foreground="White"/>
+            <Button Content="Mostrar" Width="100" Margin="5" Click="btnMostrar_Click" Background="#2196F3" Foreground="White"/>
+            <Button Content="Actualizar" Width="100" Margin="5" Click="btnActualizar_Click" Background="#FFC107"/>
+            <Button Content="Eliminar" Width="100" Margin="5" Click="btnEliminar_Click" Background="#F44336" Foreground="White"/>
+            <Button Content="Salir" Width="100" Margin="5" Click="btnSalir_Click" Background="#9E9E9E" Foreground="White"/>
+
+        </StackPanel>
+
+        <!-- DATAGRID -->
+        <DataGrid x:Name="dataGrid"
+                  Grid.Row="2"
+                  Margin="0,17,0,132"
+                  AutoGenerateColumns="True"
+                  Height="200"/>
+
+    </Grid>
+</Window>
